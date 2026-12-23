@@ -177,7 +177,7 @@ Note: The pairing code shown in the QR overlay screenshot came from a stopped, d
 
 ```powershell
 .\gradlew.bat :app:assembleDebug :app:testDebugUnitTest :app:lintDebug
-adb install -r .ppuild\outputspk\debugpp-debug.apk
+adb install -r .\app\build\outputs\apk\debug\app-debug.apk
 ```
 
 ---
