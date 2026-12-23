@@ -1,21 +1,17 @@
 # CV camera Tracker
 
-CV camera Tracker turns an Android phone into a wireless virtual camera controller for Blender. Move the phone in your hand to drive a dedicated Blender camera in real time, monitor the viewport on your phone, adjust lens and depth of field settings, and record animation keyframes over a private Wi-Fi network or hotspot.
+Control a Blender camera wirelessly from an Android phone over a private Wi-Fi network or hotspot — with live viewport preview, lens/DoF controls, 3DoF/6DoF tracking, invert/lock axes, and keyframe recording.
 
-No relay server, cloud account, extra Python package installation, or external tracking service is required.
+## Important Files (Download First)
 
----
+| # | File | Purpose | Direct Download |
+| :---: | --- | --- | --- |
+| 1 | **`CV-camera-Tracker-1.2.0.apk`** | **Android Phone App** (`8.0+`, 10.95 MB) | [Download APK](https://github.com/Vinaygowdacv/CV-camera-Tracker/releases/download/v1.2.0/CV-camera-Tracker-1.2.0.apk) / [Repo file](CV-camera-Tracker-1.2.0.apk) |
+| 2 | **`cv_camera_tracker.py`** | **Blender PC Add-on** (`4.2+`, 69 KB) | [Download Add-on](https://github.com/Vinaygowdacv/CV-camera-Tracker/releases/download/v1.2.0/cv_camera_tracker.py) / [Repo file](Blender%20Addon/cv_camera_tracker.py) |
+| 3 | **`Output_video0001-1005.mkv`** | **Sample Output Video** (`1080p`, `24 fps`, 4.21 MB) | [Download Video (Release)](https://github.com/Vinaygowdacv/CV-camera-Tracker/releases/download/v1.2.0/Output_video0001-1005.mkv) |
+| 4 | **`CV-camera-Tracker-1.2.0-source.zip`** | **Full Source Code & Tests** (162 KB) | [Download Source](https://github.com/Vinaygowdacv/CV-camera-Tracker/releases/download/v1.2.0/CV-camera-Tracker-1.2.0-source.zip) / [Repo file](source/CV-camera-Tracker-1.2.0-source.zip) |
 
-## Downloads (v1.2.0)
-
-You only need **two files** to start using CV camera Tracker: the **Android APK** for your phone and the **Blender add-on Python file** for your PC.
-
-| File | Where to Install | Size | Direct Download |
-| --- | --- | --- | --- |
-| `CV-camera-Tracker-1.2.0.apk` | Android phone (`8.0+`, API `26+`) | 10.95 MB | [Download APK (Release)](https://github.com/Vinaygowdacv/CV-camera-Tracker/releases/download/v1.2.0/CV-camera-Tracker-1.2.0.apk) / [Repo file](CV-camera-Tracker-1.2.0.apk) |
-| `cv_camera_tracker.py` | Blender PC (`4.2+`, tested on `4.3.2` and `5.3.1`) | 69 KB | [Download Add-on (Release)](https://github.com/Vinaygowdacv/CV-camera-Tracker/releases/download/v1.2.0/cv_camera_tracker.py) / [Repo file](Blender%20Addon/cv_camera_tracker.py) |
-| `CV-camera-Tracker-1.2.0-source.zip` | Optional: Android Studio source and tests | 162 KB | [Download Source (Release)](https://github.com/Vinaygowdacv/CV-camera-Tracker/releases/download/v1.2.0/CV-camera-Tracker-1.2.0-source.zip) / [Repo file](source/CV-camera-Tracker-1.2.0-source.zip) |
-| `Output_video0001-1005.mkv` | Sample recorded Blender output video | 4.21 MB | [Download Video (Release)](https://github.com/Vinaygowdacv/CV-camera-Tracker/releases/download/v1.2.0/Output_video0001-1005.mkv) / [Repo file](output/Output_video0001-1005.mkv) |
+You only need **#1 (`CV-camera-Tracker-1.2.0.apk`)** on your phone and **#2 (`cv_camera_tracker.py`)** in Blender to start using CV camera Tracker.
 
 **SHA-256 Checksums:**
 - `CV-camera-Tracker-1.2.0.apk`: `068696BF4B9C6289D397839D1448F73EAD6F417FB95C1144F7502B68E0357959`
@@ -26,26 +22,15 @@ You only need **two files** to start using CV camera Tracker: the **Android APK*
 
 ## Output Video
 
-Sample animation rendered in Blender from a camera take driven by CV camera Tracker (`1920 x 1080`, `24 fps`, `1,005` frames, `41.88 s`, `4.21 MB`).
+Rendered in Blender from a camera take recorded with CV camera Tracker (`1920 x 1080`, `24 fps`, `1,005` frames, `41.88 s`, `4.21 MB`).
 
 | Frame 550 | Frame 880 |
 | :---: | :---: |
-| ![Output Video Frame 550](output/output_frame_550.png) | ![Output Video Frame 880](output/output_frame_880.png) |
+| ![Output Video Frame 550](screenshots/output_frame_550.png) | ![Output Video Frame 880](screenshots/output_frame_880.png) |
 
-Download or watch the full output file: [output/Output_video0001-1005.mkv](output/Output_video0001-1005.mkv) (also attached to the [v1.2.0 release](https://github.com/Vinaygowdacv/CV-camera-Tracker/releases/tag/v1.2.0)).
+Download the full video from the [v1.2.0 Release](https://github.com/Vinaygowdacv/CV-camera-Tracker/releases/download/v1.2.0/Output_video0001-1005.mkv).
 
-Note: Recording inside Blender writes camera animation keyframes (`CV Take`), not a video file. Render the timeline in Blender to export a video like the sample above.
-
----
-
-## How It Works
-
-1. **Blender Receiver (`cv_camera_tracker.py`):** Opens a local IPv4 listener on a single port (default `47800`) for both TCP and UDP, creates a dedicated perspective camera named **CV Take** from your active camera (leaving the original camera and its keyframes untouched), and draws an offline pairing QR code directly inside the 3D Viewport.
-2. **Android Controller (`CV-camera-Tracker-1.2.0.apk`):** Scans the QR code (or connects manually with IP, port, and 6-digit PIN), verifies the server identifier before sending the PIN, and streams live motion poses plus control commands to Blender:
-   - **Control channel (TCP):** JSON lines for `identify`, `hello`, `welcome`, `state`, `ack`, and `error`.
-   - **Motion channel (UDP with automatic TCP fallback):** Sends position, unit quaternion rotation, tracking mode (`3DoF` or `6DoF`), confidence, and timestamp. If UDP packets stop arriving, v1.2.0 automatically falls back to sending the latest motion over TCP while continuing to retry UDP.
-   - **Live preview (separate TCP stream):** Blender captures the active 3D Viewport offscreen (up to `480 x 270`, scaling down to `320 x 180` on slow captures), zlib-compresses RGBA8 frames, and streams them to the phone.
-3. **Keyframe Recording:** When recording is confirmed by Blender, it inserts location, quaternion rotation, focal length, focus distance, aperture, and Depth of Field keyframes on **CV Take** at the scene frame rate. Subsequent takes in the same session append after previous keys.
+Note: Recording inside Blender saves camera animation keyframes (`CV Take`), not a video file. Render the animation in Blender to export a video like the sample above.
 
 ---
 
@@ -61,7 +46,7 @@ Note: Recording inside Blender writes camera animation keyframes (`CV Take`), no
 
 1. Download **`CV-camera-Tracker-1.2.0.apk`** on your Android phone.
 2. Tap the APK to install (allow **Install unknown apps** if prompted).
-3. This build uses its own package ID (`dev.cvcamera.tracker`, `versionCode 3`), so it can be installed alongside older TrackForge builds without overwriting them.
+3. Uses its own package ID (`dev.cvcamera.tracker`, `versionCode 3`), so it can sit alongside older TrackForge builds without overwriting them.
 
 ### Step 2: Install the Blender Add-on
 
@@ -84,7 +69,7 @@ Note: Recording inside Blender writes camera animation keyframes (`CV Take`), no
 2. Open **CV camera Tracker** on your phone (runs in landscape).
 3. **QR Pairing (recommended):** Tap **`Scan QR code`**, grant camera access, and fit all four white edges of the Blender QR code inside the scanner. Connection starts automatically and hides the QR in Blender.
 4. **Manual Pairing (fallback):** Tap **`Pair manually`**, enter the PC IPv4 address, port (`47800`), and 6-digit pairing code shown in Blender's **`CV Camera`** sidebar, then tap **`Connect`**.
-5. If Windows Firewall asks for permission, allow Blender on **Private networks** (TCP and UDP).
+5. If Windows Firewall prompts, allow Blender on **Private networks** (TCP and UDP).
 
 ### Step 5: Track, Tune, and Record
 
@@ -94,6 +79,17 @@ Note: Recording inside Blender writes camera animation keyframes (`CV Take`), no
 4. Once the shutter is active (motion rate above `0`), tap the red **`REC`** button. A red border and frame counter confirm Blender is recording keyframes.
 5. Tap **`STOP`** to finish recording, pause tracking, and click **`Stop Server`** in Blender.
 6. Scrub or press **`Spacebar`** in Blender to review the animation on **`CV Take`**, then save your `.blend` file.
+
+---
+
+## How It Works
+
+1. **Blender Receiver (`cv_camera_tracker.py`):** Opens a local IPv4 listener on a single port (default `47800`) for both TCP and UDP, creates a dedicated perspective camera named **CV Take** from your active camera (leaving the original camera and its keyframes untouched), and draws an offline pairing QR code directly inside the 3D Viewport.
+2. **Android Controller (`CV-camera-Tracker-1.2.0.apk`):** Verifies the server ID before sending the PIN and streams live motion poses plus control commands to Blender:
+   - **Control channel (TCP):** JSON lines for `identify`, `hello`, `welcome`, `state`, `ack`, and `error`.
+   - **Motion channel (UDP with automatic TCP fallback):** Sends position, unit quaternion rotation, tracking mode (`3DoF` or `6DoF`), confidence, and timestamp. If UDP packets stop arriving, v1.2.0 automatically falls back to TCP while retrying UDP.
+   - **Live preview (separate TCP stream):** Blender captures the active 3D Viewport offscreen (up to `480 x 270`, scaling down to `320 x 180` on slow captures), zlib-compresses RGBA8 frames, and streams them to the phone.
+3. **Keyframe Recording:** Inserts location, quaternion rotation, focal length, focus distance, aperture, and Depth of Field keyframes on **CV Take** at the scene frame rate. Subsequent takes append after previous keys.
 
 ---
 
@@ -124,8 +120,6 @@ Direction changes apply to new movement. The **`INV`** and **`LOCK`** indicators
 ---
 
 ## Screenshots
-
-UI flow captured during testing (home screen, pairing, motion settings, live preview, tracking, recording, and Blender viewport/QR states):
 
 ### Android App
 
