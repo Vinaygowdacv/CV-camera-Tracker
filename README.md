@@ -119,7 +119,9 @@ Direction changes apply to new movement. The **`INV`** and **`LOCK`** indicators
 
 ---
 
-## Screenshots
+## Screenshots (v1.2.0 Live Run)
+
+All screenshots below were captured directly from **CV camera Tracker v1.2.0** running on Android 16 (API 36) paired live against **`cv_camera_tracker.py` v1.2.0** inside Blender 5.3.1.
 
 ### Android App
 
@@ -127,23 +129,31 @@ Direction changes apply to new movement. The **`INV`** and **`LOCK`** indicators
 | :---: | :---: |
 | ![Home Screen](screenshots/android_home.png) | ![Manual Pairing](screenshots/android_pairing.png) |
 
-| Motion Controls | Live Blender Preview (50 mm) |
+| Motion - Tracking | Motion - Invert & lock |
 | :---: | :---: |
-| ![Motion Controls](screenshots/android_motion.png) | ![Live Blender Preview](screenshots/android_live_preview.png) |
+| ![Motion Tracking](screenshots/android_motion.png) | ![Motion Invert and Lock](screenshots/android_invert_lock.png) |
 
-| Active 3DoF Tracking (24 mm) | Active Recording |
+| Motion - Response | Camera Lens & DoF |
 | :---: | :---: |
-| ![Active 3DoF Tracking](screenshots/android_tracking.png) | ![Active Recording](screenshots/android_recording.png) |
+| ![Motion Response](screenshots/android_response.png) | ![Camera Lens](screenshots/android_lens.png) |
 
-### Blender Add-on
-
-| Sidebar Panel | QR Pairing Overlay |
+| Live Blender Preview (50 mm) | Active 3DoF Tracking (24 mm) |
 | :---: | :---: |
-| ![Sidebar Panel](screenshots/blender_stopped.png) | ![QR Pairing Overlay](screenshots/blender_qr_overlay.png) |
+| ![Live Blender Preview](screenshots/android_live_preview.png) | ![Active 3DoF Tracking](screenshots/android_tracking.png) |
 
-| Active Tracking in Blender | Active Recording in Blender |
+| Active Recording (REC F 179) |
+| :---: |
+| ![Active Recording](screenshots/android_recording.png) |
+
+### Blender Add-on (CV Camera)
+
+| QR Pairing Overlay | Active Tracking (Camera View) |
 | :---: | :---: |
-| ![Active Tracking in Blender](screenshots/blender_tracking.png) | ![Active Recording in Blender](screenshots/blender_recording.png) |
+| ![QR Pairing Overlay](screenshots/blender_qr_overlay.png) | ![Active Tracking in Blender](screenshots/blender_tracking.png) |
+
+| Active Recording (Frame 222) |
+| :---: |
+| ![Active Recording in Blender](screenshots/blender_recording.png) |
 
 Note: The pairing code shown in the QR overlay screenshot came from a stopped, disposable local test server.
 
