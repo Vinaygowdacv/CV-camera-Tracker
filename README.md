@@ -12,7 +12,7 @@ You only need **two files** to start using CV camera Tracker: the **Android APK*
 
 | File | Where to Install | Size | Direct Download |
 | --- | --- | --- | --- |
-| `CV-camera-Tracker-1.2.0.apk` | Android phone (`8.0+`, API `26+`) | 10.95 MB | [Download APK (Release)](https://github.com/Vinaygowdacv/CV-camera-Tracker/releases/download/v1.2.0/CV-camera-Tracker-1.2.0.apk) / [Repo file](apk/CV-camera-Tracker-1.2.0.apk) |
+| `CV-camera-Tracker-1.2.0.apk` | Android phone (`8.0+`, API `26+`) | 10.95 MB | [Download APK (Release)](https://github.com/Vinaygowdacv/CV-camera-Tracker/releases/download/v1.2.0/CV-camera-Tracker-1.2.0.apk) / [Repo file](Mobile%20app%20download/CV-camera-Tracker-1.2.0.apk) |
 | `cv_camera_tracker.py` | Blender PC (`4.2+`, tested on `4.3.2` and `5.3.1`) | 69 KB | [Download Add-on (Release)](https://github.com/Vinaygowdacv/CV-camera-Tracker/releases/download/v1.2.0/cv_camera_tracker.py) / [Repo file](blender/cv_camera_tracker.py) |
 | `CV-camera-Tracker-1.2.0-source.zip` | Optional: Android Studio source and tests | 162 KB | [Download Source (Release)](https://github.com/Vinaygowdacv/CV-camera-Tracker/releases/download/v1.2.0/CV-camera-Tracker-1.2.0-source.zip) / [Repo file](source/CV-camera-Tracker-1.2.0-source.zip) |
 | `Output_video0001-1005.mkv` | Sample recorded Blender output video | 4.21 MB | [Download Video (Release)](https://github.com/Vinaygowdacv/CV-camera-Tracker/releases/download/v1.2.0/Output_video0001-1005.mkv) / [Repo file](output/Output_video0001-1005.mkv) |
