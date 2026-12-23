@@ -24,10 +24,6 @@ You only need **#1 (`CV-camera-Tracker-1.2.0.apk`)** on your phone and **#2 (`cv
 
 Rendered in Blender from a camera take recorded with CV camera Tracker (`1920 x 1080`, `24 fps`, `1,005` frames, `41.88 s`, `4.21 MB`).
 
-| Frame 550 | Frame 880 |
-| :---: | :---: |
-| ![Output Video Frame 550](screenshots/output_frame_550.png) | ![Output Video Frame 880](screenshots/output_frame_880.png) |
-
 Download the full video from the [v1.2.0 Release](https://github.com/Vinaygowdacv/CV-camera-Tracker/releases/download/v1.2.0/Output_video0001-1005.mkv).
 
 Note: Recording inside Blender saves camera animation keyframes (`CV Take`), not a video file. Render the animation in Blender to export a video like the sample above.
